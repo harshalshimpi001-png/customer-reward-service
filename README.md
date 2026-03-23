@@ -8,6 +8,12 @@ This project is a Spring Boot REST API that calculates reward points for custome
 - 1 point for every dollar between $50-$100
 - 0 points below $50
 
+Decimal Handling:
+- Transaction amount is truncated (cents ignored)
+- Example:
+  `120.75 → 120, 
+   100.99 → 100`
+
 Returns monthly rewards and total points for given customer.
 
 ## Tech Stack
@@ -64,30 +70,59 @@ http://localhost:8081/h2-console
 
 ***Sample Response:***
 
-`
+```
 {
-"customerId": 1,
-"customerName": "Harshal Shimpi",
-"monthlyRewards": [
-{
-"month": 1,
-"rewardPoints": 115,
-"year": 2026
-},
-{
-"month": 2,
-"rewardPoints": 250,
-"year": 2026
-},
-{
-"month": 3,
-"rewardPoints": 110,
-"year": 2026
+  "customerId": 1,
+  "customerName": "Harshal Shimpi",
+  "monthlyRewards": [
+    {
+      "month": 1,
+      "monthName": "JAN",
+      "year": 2026,
+      "monthlyRewardPoints": 115,
+      "transaction": [
+        {
+          "txnAmount": 120,
+          "txnDate": "2026-01-10",
+          "rewardPoints": 90
+        },
+        {
+          "txnAmount": 75,
+          "txnDate": "2026-01-15",
+          "rewardPoints": 25
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "monthName": "FEB",
+      "year": 2026,
+      "monthlyRewardPoints": 250,
+      "transaction": [
+        {
+          "txnAmount": 200,
+          "txnDate": "2026-02-05",
+          "rewardPoints": 250
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "monthName": "MAR",
+      "year": 2026,
+      "monthlyRewardPoints": 110,
+      "transaction": [
+        {
+          "txnAmount": 130,
+          "txnDate": "2026-03-01",
+          "rewardPoints": 110
+        }
+      ]
+    }
+  ],
+  "totalRewardPoints": 475
 }
-],
-"totalRewardPoints": 475
-}
-`
+```
 
 ## Running Tests
 Run the unit tests using:
