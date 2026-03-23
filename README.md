@@ -26,7 +26,7 @@ Returns monthly rewards and total points for given customer.
 
 ## Setup
 ### 1. Clone the Repository
-git clone https://github.com/harshalshimpi001-png/Reward.git
+git clone https://github.com/harshalshimpi001-png/customer-reward-service.git
 
 cd Reward
 
