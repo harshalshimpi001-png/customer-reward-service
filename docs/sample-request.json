@@ -1,0 +1,29 @@
+{
+  "requests": [
+    {
+      "description": "Get rewards defaults to last 3 months from current date",
+      "method": "GET",
+      "url": "http://localhost:8081/rewards/1"
+    },
+    {
+      "description": "Get rewards using months",
+      "method": "GET",
+      "url": "http://localhost:8081/rewards/1?months=3"
+    },
+    {
+      "description": "Get rewards using date range",
+      "method": "GET",
+      "url": "http://localhost:8081/rewards/1?startDate=2026-01-01&endDate=2026-03-10"
+    },
+    {
+      "description": "Get rewards using only startDate (3 months from startDate)",
+      "method": "GET",
+      "url": "http://localhost:8081/rewards/1?startDate=2026-01-01"
+    },
+    {
+      "description": "Get rewards using only endDate (3 months till endDate)",
+      "method": "GET",
+      "url": "http://localhost:8081/rewards/1?endDate=2026-03-10"
+    }
+  ]
+}

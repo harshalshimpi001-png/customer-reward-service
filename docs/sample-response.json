@@ -1,0 +1,51 @@
+{
+  "customerId": 1,
+  "customerName": "Harshal Shimpi",
+  "monthlyRewards": [
+    {
+      "month": 1,
+      "monthName": "JAN",
+      "year": 2026,
+      "monthlyRewardPoints": 115,
+      "transaction": [
+        {
+          "txnAmount": 120,
+          "txnDate": "2026-01-10",
+          "rewardPoints": 90
+        },
+        {
+          "txnAmount": 75,
+          "txnDate": "2026-01-15",
+          "rewardPoints": 25
+        }
+      ]
+    },
+    {
+      "month": 2,
+      "monthName": "FEB",
+      "year": 2026,
+      "monthlyRewardPoints": 250,
+      "transaction": [
+        {
+          "txnAmount": 200,
+          "txnDate": "2026-02-05",
+          "rewardPoints": 250
+        }
+      ]
+    },
+    {
+      "month": 3,
+      "monthName": "MAR",
+      "year": 2026,
+      "monthlyRewardPoints": 110,
+      "transaction": [
+        {
+          "txnAmount": 130,
+          "txnDate": "2026-03-01",
+          "rewardPoints": 110
+        }
+      ]
+    }
+  ],
+  "totalRewardPoints": 475
+}

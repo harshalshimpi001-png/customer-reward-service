@@ -14,7 +14,7 @@ Decimal Handling:
   `120.75 → 120, 
    100.99 → 100`
 
-Returns monthly rewards and total points for given customer.
+Returns monthly rewards and total reward points for given customer.
 
 ## Tech Stack
 - Java 17
@@ -55,18 +55,42 @@ http://localhost:8081/h2-console
 ## API Endpoint
 ### 1. Get Reward Points for a Customer (Optional Date Range)
 
+**GET** `/rewards/{customerId}?months={months}`
+
 **GET** `/rewards/{customerId}?startDate={startDate}&endDate={endDate}`
 
 **Path Parameter:**
 - `customerId` (required) – ID of the customer
 
 **Query Parameters (Optional):**
+- `months` – Number of months from current date to fetch rewards
 - `startDate` – Start date in `YYYY-MM-DD` format
 - `endDate` – End date in `YYYY-MM-DD` format
+
+**Behavior Rules:**
+- Provide either `months` OR (`startDate` and/or `endDate`)
+- Providing `months` along with `startDate` or `endDate` will result in Bad Request (400)
+
+- If `months` is provided:
+  → Rewards are calculated for the last N months from current date
+
+- If both `startDate` and `endDate` are provided:
+  → Rewards are calculated for the given date range
+
+- If only `startDate` is provided:
+  → Rewards are calculated for 3 months starting from the given startDate
+
+- If only `endDate` is provided:
+  → Rewards are calculated for 3 months ending at the given endDate
+
+- If none are provided:
+  → Defaults to last 3 months from current date
 
 ***SampleRequest:***
 
 `http://localhost:8081/rewards/1?startDate=2026-01-01&endDate=2026-03-10`
+
+`http://localhost:8081/rewards/1?months=3`
 
 ***Sample Response:***
 
